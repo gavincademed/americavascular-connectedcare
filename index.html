@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CADE Medical · Connected Care for American Vascular</title>
+<meta property="og:title" content="Connected Care for American Vascular">
+<meta property="og:description" content="A white-label recurring revenue line for the AVA network. Turnkey remote monitoring, your brand, your margin.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Connected Care for American Vascular">
+<meta name="twitter:description" content="A white-label recurring revenue line for the AVA network.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#F8F5EC;font-family:"Montserrat",sans-serif}
+#gate{position:fixed;top:0;left:0;width:100%;height:100%;background:#F8F5EC;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#gate .inner{text-align:center;max-width:340px;padding:0 24px}
+#gate h2{font-family:"Playfair Display",serif;font-size:26px;font-style:italic;font-weight:400;color:#1a1a1a;margin:0 0 6px}
+#gate .brand{font-family:"Playfair Display",serif;font-style:italic;font-size:30px;color:#A88956;margin-bottom:30px}
+#gate .sub{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:3px;color:#999;text-transform:uppercase;margin-bottom:28px;font-weight:500}
+#gate input{width:100%;padding:14px 20px;border:1px solid rgba(0,0,0,.1);border-radius:12px;font-family:"Montserrat",sans-serif;font-size:14px;color:#1a1a1a;background:#EFEBDB;outline:none;text-align:left;letter-spacing:1px;transition:border-color .3s}
+#gate input:focus{border-color:#A88956}
+#gate .err{font-family:"JetBrains Mono",monospace;font-size:10px;color:#c0392b;margin-top:10px;opacity:0;transition:opacity .3s;font-weight:500}
+#gate .foot{font-family:"JetBrains Mono",monospace;font-size:8px;color:#999;letter-spacing:2px;text-transform:uppercase;margin-top:24px;font-weight:500}
+#deck{display:none;width:100%;height:100%;overflow:auto;scroll-behavior:smooth;scroll-snap-type:y proximity}
+#gate input:focus-visible{outline:2px solid #A88956;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  #deck{scroll-behavior:auto;scroll-snap-type:none}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<noscript>
+  <div style="padding:60px 24px;max-width:520px;margin:80px auto;text-align:center;font-family:Montserrat,sans-serif;background:#EFEBDB;border-radius:16px">
+    <h2 style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;color:#1a1a1a;font-size:28px;margin:0 0 16px">JavaScript Required</h2>
+    <p style="color:#595959;line-height:1.6;font-size:15px;margin:0 0 20px">This proposal uses interactive elements that require JavaScript. Please enable JavaScript, or contact us for a PDF version.</p>
+    <p style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:#999;text-transform:uppercase">CADE Medical &middot; gavin@cademed.com</p>
+  </div>
+</noscript>
+
+<div id="gate">
+  <div class="inner">
+    <div class="brand">CADE Medical</div>
+    <h2>Connected Care</h2>
+    <div class="sub">Confidential Proposal</div>
+    <input id="gate-pw" type="password" placeholder="Enter access code" autocomplete="off">
+    <div id="gate-err" class="err">Invalid access code</div>
+    <div class="foot">CADE Medical - Confidential</div>
+  </div>
+</div>
+<script>
+(function(){
+  var g=document.getElementById('gate'),pw=document.getElementById('gate-pw'),er=document.getElementById('gate-err');
+  var code='ava';
+  pw.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){
+      if(pw.value.toLowerCase().trim()===code){
+        g.style.opacity='0';g.style.transition='opacity .5s ease';
+        setTimeout(function(){g.style.display='none';document.getElementById('deck').style.display='block';},500);
+      }else{
+        er.style.opacity='1';pw.style.borderColor='#c0392b';
+        setTimeout(function(){er.style.opacity='0';pw.style.borderColor='rgba(0,0,0,.1)';},2000);
+      }
+    }
+  });
+  pw.focus();
+})();
+</script>
+
+<div id="deck">
+<div class="mp" id="mp">
+<style>
+.mp{
+  --bg:#F8F5EC;--kb:#EFEBDB;--cb:rgba(168,137,86,.08);
+  --c:#A88956;
+  --d:#1a1a1a;--gy:#595959;--lg:#999999;--ulg:#b8b8b8;--w:#fff;
+  --gr:linear-gradient(160deg,#0e1726 0%,#1c2b40 50%,#0e1726 100%);
+  --se:"Playfair Display",serif;--sa:"Montserrat",sans-serif;--mo:"JetBrains Mono",monospace;
+  font-family:var(--sa);background:var(--bg);color:var(--d);position:relative;box-sizing:border-box;font-size:15px;line-height:1.5;
+}
+.mp .blob{position:fixed;top:-20%;right:-15%;width:600px;height:600px;border-radius:50%;background:rgba(168,137,86,.06);filter:blur(90px);pointer-events:none;z-index:0;will-change:transform;transition:transform .15s ease-out}
+.mp section{position:relative;z-index:1;padding:clamp(72px,9vh,120px) clamp(20px,5vw,64px);min-height:100vh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:normal}
+.mp .sct{justify-content:flex-start;padding-top:clamp(92px,11vh,140px)}
+.mp .ctr{align-items:center;text-align:center}
+.mp .gbg{background:var(--gr)}
+.mp .wrap{width:100%;max-width:1200px;margin:0 auto;display:flex;flex-direction:column}
+.mp .ctr .wrap{align-items:center}
+.mp h1,.mp h2,.mp h3{font-family:var(--se);font-style:italic;font-weight:400;letter-spacing:-.01em;margin:0}
+.mp .h1{font-size:clamp(44px,6.5vw,84px);line-height:1.04;color:var(--d)}
+.mp .h2{font-size:clamp(32px,5vw,58px);line-height:1.05;color:var(--d);margin:14px 0 22px;max-width:820px}
+.mp .h2w{color:var(--w)}
+.mp .ac{color:var(--c)}
+.mp p{font-family:var(--sa);font-size:15px;color:var(--gy);line-height:1.7;margin:0}
+.mp p.intro{max-width:700px;margin-bottom:clamp(24px,4vh,40px)}
+.mp p.w{color:var(--ulg)}
+.mp .lbl{font-family:var(--mo);font-weight:500;letter-spacing:2.5px;color:var(--gy);text-transform:uppercase;display:block;line-height:1.4;font-size:14px}
+.mp .lbl-c{color:var(--c);font-size:14px;font-weight:500}
+.mp .lbl-lgc{color:var(--c);font-size:14px;font-weight:500}
+.mp .num{font-family:var(--sa);font-size:13px;font-weight:700;color:var(--c);display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:var(--cb);letter-spacing:.5px;margin-bottom:14px}
+.mp .num.dk{color:var(--c);background:rgba(255,255,255,.08)}
+.mp .dv{width:52px;height:2px;background:var(--c);margin:32px 0}
+.mp .ctr .dv{margin-left:auto;margin-right:auto}
+.mp .lbl-cov{font-size:15px;letter-spacing:6px;color:var(--gy);font-weight:500}
+.mp .covprep{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px}
+.mp .covpil{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.mp .pill{font-family:var(--mo);font-size:9.5px;font-weight:500;letter-spacing:1.8px;text-transform:uppercase;color:var(--w);background:var(--c);padding:6px 14px;border-radius:20px;display:inline-block;white-space:nowrap;line-height:1}
+.mp .pill.dk{background:var(--d)}
+.mp .pill.big{font-size:12px;letter-spacing:2.2px;padding:10px 22px}
+.mp .foot{position:absolute;bottom:28px;left:0;right:0;text-align:center}
+.mp .lbl-lg{font-size:12px;letter-spacing:3px;color:var(--ulg)}
+
+.mp .g2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:14px}
+.mp .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.mp .card{background:var(--kb);border:1px solid rgba(0,0,0,.04);border-radius:16px;padding:26px 28px;box-shadow:0 2px 12px rgba(0,0,0,.02);transition:transform .3s ease,box-shadow .3s ease}
+.mp .card.ac{border-top:2px solid var(--c)}
+.mp .card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.mp .card h3{font-size:21px;color:var(--d);line-height:1.2;margin-bottom:8px}
+.mp .card p{font-size:13.5px;line-height:1.6}
+.mp .card .ico{font-family:var(--se);font-style:italic;font-size:30px;color:var(--c);line-height:1;margin-bottom:12px;display:block}
+
+.mp .dcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-left:2px solid var(--c);border-radius:14px;padding:22px 26px}
+.mp .dcard h3{font-size:19px;color:var(--w);margin-bottom:6px}
+.mp .dcard p{font-size:13px;color:var(--ulg);line-height:1.6}
+
+.mp .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px}
+.mp .stat{text-align:left}
+.mp .stat .n{font-family:var(--se);font-style:italic;font-weight:400;font-size:clamp(40px,4.8vw,58px);color:var(--c);line-height:1;letter-spacing:-.02em}
+.mp .stat .l{font-family:var(--mo);font-size:10.5px;color:var(--gy);letter-spacing:1.6px;margin-top:10px;text-transform:uppercase;font-weight:500;line-height:1.4}
+
+/* econ cards */
+.mp .econ{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+.mp .ecard{background:var(--kb);border:1px solid rgba(0,0,0,.04);border-top:2px solid var(--c);border-radius:16px;padding:26px 26px;text-align:left;display:flex;flex-direction:column}
+.mp .ecard .en{font-family:var(--se);font-style:italic;font-weight:400;font-size:clamp(44px,5.5vw,62px);color:var(--c);line-height:1.12;letter-spacing:-.02em}
+.mp .ecard .et{font-family:var(--sa);font-size:14px;font-weight:600;color:var(--d);margin-top:8px;line-height:1.3}
+.mp .ecard .es{font-family:var(--sa);font-size:12.5px;color:var(--gy);margin-top:6px;line-height:1.55}
+
+/* program tiles - larger, uniform accent */
+.mp .progs{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:8px}
+.mp .ptile{background:var(--kb);border:1px solid rgba(0,0,0,.04);border-top:3px solid var(--c);border-radius:18px;padding:34px 26px 30px;display:flex;flex-direction:column;box-shadow:0 2px 12px rgba(0,0,0,.02);transition:transform .3s ease,box-shadow .3s ease}
+.mp .ptile:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.07)}
+.mp .ptile .pc{font-family:var(--se);font-style:italic;font-weight:400;font-size:40px;color:var(--c);line-height:1;letter-spacing:-.01em;margin-bottom:16px}
+.mp .ptile h3{font-size:19px;color:var(--d);line-height:1.18;margin-bottom:10px}
+.mp .ptile p{font-size:13px;line-height:1.55;color:var(--gy)}
+
+/* specialty + conditions */
+.mp .spec{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
+.mp .stile{background:var(--w);border:1px solid rgba(0,0,0,.05);border-radius:14px;padding:22px 22px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.mp .stile .tag{font-family:var(--mo);font-size:8.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--c);border:1px solid rgba(168,137,86,.5);border-radius:20px;padding:5px 13px;margin-bottom:14px;font-weight:500}
+.mp .stile .nm{font-family:var(--se);font-style:italic;font-weight:400;font-size:23px;color:var(--d);line-height:1.12}
+.mp .stile .sb{font-family:var(--sa);font-size:12px;color:var(--gy);margin-top:9px;line-height:1.45}
+.mp .secline{font-family:var(--sa);font-size:14px;color:var(--gy);margin:26px 0 12px}
+.mp .chips{display:flex;flex-wrap:wrap;gap:9px}
+.mp .chip{font-family:var(--mo);font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--d);background:var(--w);border:1px solid rgba(0,0,0,.07);border-radius:20px;padding:8px 16px;font-weight:500}
+
+/* condition mapping rows */
+.mp .maprow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.mp .mapcard{background:var(--kb);border:1px solid rgba(0,0,0,.04);border-left:3px solid var(--c);border-radius:16px;padding:24px 26px}
+.mp .mapcard .mh{font-family:var(--mo);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--c);font-weight:500;margin-bottom:6px}
+.mp .mapcard h3{font-size:21px;color:var(--d);margin-bottom:12px;line-height:1.15}
+.mp .mapcard .clist{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mp .mapcard .cc{font-family:var(--sa);font-size:12.5px;color:var(--d);background:var(--w);border:1px solid rgba(0,0,0,.06);border-radius:18px;padding:6px 13px;font-weight:500}
+.mp .mapcard .ctrs{font-family:var(--sa);font-size:12px;color:var(--gy);line-height:1.6}
+.mp .mapcard .ctrs b{color:var(--d);font-weight:600;font-family:var(--mo);font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:4px}
+
+.mp ul.chk{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:10px}
+.mp ul.chk li{display:flex;align-items:flex-start;gap:11px;font-family:var(--sa);font-size:14.5px;color:var(--d);line-height:1.5}
+.mp ul.chk li svg{flex-shrink:0;margin-top:4px;color:var(--c)}
+
+.mp .risk-box{background:rgba(168,137,86,.07);border:1px solid rgba(168,137,86,.22);border-radius:14px;padding:22px 24px;margin-top:26px;max-width:840px}
+.mp .risk-box .tag{font-family:var(--mo);font-size:10.5px;letter-spacing:2px;color:var(--c);text-transform:uppercase;font-weight:500;margin-bottom:10px;display:block}
+.mp .risk-box h4{font-family:var(--se);font-style:italic;font-weight:400;font-size:19px;color:var(--d);margin:0 0 8px;line-height:1.25}
+.mp .risk-box p{font-size:13px;line-height:1.6}
+.mp .risk-box p strong{color:var(--d);font-weight:600}
+
+/* why cade + device wall */
+.mp .whygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px;align-items:start}
+.mp .whycol{display:flex;flex-direction:column;gap:14px}
+.mp .wcard{background:var(--kb);border:1px solid rgba(0,0,0,.04);border-left:3px solid var(--c);border-radius:14px;padding:20px 24px}
+.mp .wcard h3{font-size:19px;color:var(--d);margin-bottom:6px;line-height:1.2}
+.mp .wcard p{font-size:13px;line-height:1.6}
+.mp .devwall{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mp .dvc{background:var(--w);border:1px solid rgba(0,0,0,.05);border-radius:14px;padding:18px 16px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.mp .dvc svg{width:46px;height:46px;color:var(--c);margin-bottom:10px}
+.mp .dvc .dt{font-family:var(--mo);font-size:8px;letter-spacing:1.6px;text-transform:uppercase;color:var(--c);font-weight:500;margin-bottom:5px}
+.mp .dvc .dn{font-family:var(--se);font-style:italic;font-weight:400;font-size:18px;color:var(--d);line-height:1.12}
+.mp .dvc .ds{font-family:var(--sa);font-size:11px;color:var(--gy);margin-top:5px;line-height:1.4}
+.mp .bigstat{display:flex;align-items:baseline;gap:14px;margin-top:4px}
+.mp .bigstat .bn{font-family:var(--se);font-style:italic;font-weight:400;font-size:clamp(52px,7vw,76px);color:var(--c);line-height:1;letter-spacing:-.02em}
+.mp .bigstat .bl{font-family:var(--sa);font-size:14px;color:var(--gy);line-height:1.4;max-width:230px}
+
+.mp .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:stretch;margin-top:18px}
+.mp .flow .node{background:var(--kb);border:1px solid rgba(0,0,0,.05);border-radius:16px;padding:24px 22px;text-align:center;display:flex;flex-direction:column}
+.mp .flow .node.mid{border-top:2px solid var(--c);background:var(--cb)}
+.mp .flow .node .role{font-family:var(--mo);font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--c);font-weight:500;margin-bottom:8px}
+.mp .flow .node .nm{font-family:var(--se);font-style:italic;font-size:21px;color:var(--d);line-height:1.15;margin-bottom:12px}
+.mp .flow .node p{font-size:12px;line-height:1.55;text-align:left}
+.mp .flow .arr{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 14px;min-width:54px}
+.mp .flow .arr .a{font-family:var(--se);font-style:italic;color:var(--c);font-size:26px;line-height:1}
+.mp .flow .arr .t{font-family:var(--mo);font-size:8px;letter-spacing:1px;color:var(--lg);text-transform:uppercase;margin-top:6px;text-align:center;line-height:1.3;font-weight:500}
+
+.mp .cta-btn{display:inline-flex;align-items:center;gap:10px;background:var(--c);color:#fff;font-family:var(--sa);font-weight:600;font-size:14px;letter-spacing:.3px;padding:15px 28px;border-radius:40px;text-decoration:none;transition:transform .2s ease,background .2s ease;border:none;cursor:pointer;margin-top:8px}
+.mp .cta-btn:hover{transform:translateY(-2px);background:#b89a68}
+.mp .cta-btn svg{width:14px;height:14px;transition:transform .25s ease}
+.mp .cta-btn:hover svg{transform:translateX(3px)}
+
+.mp .r{opacity:0;transform:translateY(24px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}
+.mp .r.v{opacity:1;transform:translateY(0)}
+
+.mp .nav{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;background:rgba(248,245,236,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:40px;border:1px solid rgba(0,0,0,.06);box-shadow:0 4px 24px rgba(0,0,0,.06);overflow:hidden;transition:all .4s ease}
+.mp .nav .prog-track{position:absolute;top:0;left:0;right:0;height:2px;background:rgba(168,137,86,.12);pointer-events:none}
+.mp .nav .prog-fill{height:100%;background:var(--c);width:0%;transition:width .35s cubic-bezier(.16,1,.3,1);border-radius:0 2px 2px 0}
+.mp .nav .ch{background:none;border:none;cursor:pointer;padding:10px 14px;opacity:.5;transition:opacity .3s;display:flex;align-items:center;justify-content:center;color:var(--d)}
+.mp .nav .ch:hover:not(:disabled){opacity:1}
+.mp .nav .ch:focus-visible{outline:2px solid var(--c);outline-offset:-2px;border-radius:8px;opacity:1}
+.mp .nav .ch:disabled{opacity:.15;cursor:default}
+.mp .nav .ch svg{width:14px;height:8px}
+.mp .nav .ch.up svg{transform:rotate(180deg)}
+.mp .nav .inf{display:flex;align-items:center;gap:10px;padding:8px 4px;min-width:54px;transition:min-width .4s ease;overflow:hidden;justify-content:center}
+.mp .nav:hover .inf{min-width:200px}
+.mp .nav .idx{font-family:var(--mo);font-size:12px;color:var(--c);letter-spacing:.5px;flex-shrink:0;font-weight:500;text-transform:uppercase}
+.mp .nav .lb{font-family:var(--mo);font-size:9.5px;color:var(--lg);letter-spacing:2px;text-transform:uppercase;white-space:nowrap;max-width:0;opacity:0;transition:all .4s ease}
+.mp .nav:hover .lb{max-width:170px;opacity:1}
+.mp .nav .tot{font-family:var(--mo);font-size:12px;color:rgba(0,0,0,.25);flex-shrink:0;opacity:0;transition:opacity .3s;text-transform:uppercase}
+.mp .nav:hover .tot{opacity:1}
+
+@media(max-width:1023px){
+  .mp .wrap{max-width:720px}
+  .mp .stats{grid-template-columns:repeat(2,1fr);gap:24px}
+  .mp .g3{grid-template-columns:repeat(2,1fr)}
+  .mp .econ{grid-template-columns:1fr}
+  .mp .progs{grid-template-columns:repeat(2,1fr)}
+  .mp .spec{grid-template-columns:repeat(2,1fr)}
+  .mp .maprow{grid-template-columns:1fr}
+  .mp .whygrid{grid-template-columns:1fr}
+  .mp .flow{grid-template-columns:1fr;gap:0}
+  .mp .flow .arr{flex-direction:row;padding:10px 0;min-width:0}
+  .mp .flow .arr .a{transform:rotate(90deg)}
+  .mp .flow .arr .t{margin-top:0;margin-left:8px}
+}
+@media(max-width:767px){
+  .mp .g2,.mp .g3{grid-template-columns:1fr}
+  .mp .stats{grid-template-columns:repeat(2,1fr)}
+  .mp .progs{grid-template-columns:1fr}
+  .mp .spec{grid-template-columns:1fr}
+  .mp .lbl-cov{letter-spacing:4px;font-size:13px}
+  .mp .nav .inf{min-width:54px}
+}
+</style>
+
+<div class="blob"></div>
+
+<nav class="nav" id="mpnav">
+  <div class="prog-track"><div class="prog-fill" id="mpprog"></div></div>
+  <button class="ch up" id="mpup" aria-label="Previous section">
+    <svg viewBox="0 0 14 8" fill="none" aria-hidden="true"><path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="inf" role="status" aria-live="polite" aria-atomic="true">
+    <span class="idx" id="mpidx">01</span>
+    <span class="lb" id="mplb">COVER</span>
+    <span class="tot" id="mptot">/ 09</span>
+  </div>
+  <button class="ch dn" id="mpdn" aria-label="Next section">
+    <svg viewBox="0 0 14 8" fill="none" aria-hidden="true"><path d="M1 1L7 7L13 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</nav>
+
+<!-- 01 COVER -->
+<section id="mp-cover" class="ctr">
+  <div class="wrap">
+    <div class="r" data-d="0.05"><span style="font-family:var(--se);font-style:italic;font-size:30px;color:var(--c)">CADE Medical</span></div>
+    <div class="r" data-d="0.12" style="margin-top:18px"><span class="lbl lbl-cov">CONNECTED CARE PARTNERSHIP</span></div>
+    <div class="r" data-d="0.2"><h1 class="h1" style="margin-top:14px">A recurring revenue line<br>your network is <span class="ac">leaving on the table.</span></h1></div>
+    <div class="r" data-d="0.3"><p style="font-size:17px;color:var(--gy);margin-top:14px;max-width:660px">Turnkey remote monitoring, white-labeled under AVA. We run the program. You own the relationship and the margin.</p></div>
+    <div class="r" data-d="0.4"><div class="dv"></div></div>
+    <div class="r" data-d="0.5">
+      <div class="covprep">
+        <span class="lbl lbl-lg">PREPARED FOR</span>
+        <div style="font-family:var(--se);font-style:italic;font-size:26px;color:var(--d)">American Vascular Associates</div>
+        <div class="covpil">
+          <span class="pill dk">RPM</span>
+          <span class="pill dk">CCM</span>
+          <span class="pill dk">RTM</span>
+          <span class="pill dk">PCM</span>
+          <span class="pill">BHI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="lbl lbl-lg">CONFIDENTIAL</span></div>
+</section>
+
+<!-- 02 THE FINANCIAL OPPORTUNITY -->
+<section id="mp-money" class="sct">
+  <div class="wrap">
+    <div class="r" data-d="0.05"><span class="num">02</span></div>
+    <div class="r" data-d="0.1"><span class="lbl lbl-c">THE FINANCIAL OPPORTUNITY</span></div>
+    <div class="r" data-d="0.16"><h2 class="h2">Recurring revenue, every month,<br>from patients <span class="ac">you already see.</span></h2></div>
+    <div class="r" data-d="0.22"><p class="intro">Connected Care pays monthly, per enrolled patient, for the chronic population that already fills your centers. The economics are not theoretical. They are the same per-patient figures CADE delivers today through payors and other RCM networks that white-label our program.</p></div>
+    <div class="econ">
+      <div class="r" data-d="0.28"><div class="ecard"><div class="en">$150<span style="font-size:.4em;vertical-align:middle;color:var(--gy)">/mo</span></div><div class="et">Typical per patient</div><div class="es">Per enrolled patient, per month, for a single monitoring program.</div></div></div>
+      <div class="r" data-d="0.34"><div class="ecard"><div class="en">$250<span style="font-size:.4em;vertical-align:middle;color:var(--gy)">/mo</span></div><div class="et">Dual-enrolled patient</div><div class="es">Patients enrolled in two complementary programs, the higher-value tier.</div></div></div>
+      <div class="r" data-d="0.40"><div class="ecard"><div class="en">~80%</div><div class="et">Enroll in two programs</div><div class="es">Across the chronic population, most patients qualify for dual enrollment.</div></div></div>
+    </div>
+    <div class="r" data-d="0.48">
+      <div class="risk-box">
+        <span class="tag">HOW THE FEES WORK</span>
+        <h4>CADE runs the full program for a service fee. AVA white-labels it and earns a margin on top.</h4>
+        <p>CADE charges roughly a <strong>40% service fee</strong> to operate the entire program: outreach, enrollment, monitoring, the care team, and device management. No AI calling. Real assigned care members per 100 patients. AVA layers a <strong>fee of roughly 50%</strong> for the services AVA delivers, branding, oversight, and the center relationship, the same way payors and RCM networks already partner with us. The structure is a fee for services rendered, set at fair-market-value, not a cut tied to patient volume.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 THE PROGRAMS -->
+<section id="mp-programs" class="sct">
+  <div class="wrap">
+    <div class="r" data-d="0.05"><span class="num">03</span></div>
+    <div class="r" data-d="0.1"><span class="lbl lbl-c">THE PROGRAMS</span></div>
+    <div class="r" data-d="0.16"><h2 class="h2">Five reimbursable programs.<br><span class="ac">One operator runs them all.</span></h2></div>
+    <div class="r" data-d="0.22"><p class="intro">A full suite mapped to a vascular and cardiology population. Devices, enrollment, monitoring, and billing support, all turnkey. Dual enrollment across two complementary programs is what drives the higher per-patient value.</p></div>
+    <div class="progs">
+      <div class="r" data-d="0.28"><div class="ptile"><div class="pc">RPM</div><h3>Remote Patient Monitoring</h3><p>Cellular BP, weight, and glucose devices. Within E/M scope for your vascular and cardiology providers.</p></div></div>
+      <div class="r" data-d="0.34"><div class="ptile"><div class="pc">CCM</div><h3>Chronic Care Management</h3><p>Ongoing coordination for patients with two or more chronic conditions, your panel's center of gravity.</p></div></div>
+      <div class="r" data-d="0.40"><div class="ptile"><div class="pc">RTM</div><h3>Remote Therapeutic Monitoring</h3><p>Therapy adherence and response, tracked between visits.</p></div></div>
+      <div class="r" data-d="0.46"><div class="ptile"><div class="pc">PCM</div><h3>Principal Care Management</h3><p>Focused management for a single high-acuity condition.</p></div></div>
+      <div class="r" data-d="0.52"><div class="ptile"><div class="pc">BHI</div><h3>Behavioral Health Integration</h3><p>Behavioral support layered onto chronic medical care.</p></div></div>
+    </div>
+    <div class="r" data-d="0.6">
+      <ul class="chk" style="flex-direction:row;flex-wrap:wrap;gap:8px 28px;margin-top:24px">
+        <li><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6.5L5 10.5L12 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>FDA-cleared cellular devices</li>
+        <li><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6.5L5 10.5L12 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Licensed clinical staff, not AI</li>
+        <li><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6.5L5 10.5L12 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Assigned care members per 100 patients</li>
+        <li><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6.5L5 10.5L12 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>12+ year track record</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 04 WHO TO FOCUS ON -->
+<section id="mp-focus" class="sct">
+  <div class="wrap">
+    <div class="r" data-d="0.05"><span class="num">04</span></div>
+    <div class="r" data-d="0.1"><span class="lbl lbl-c">WHO TO FOCUS ON</span></div>
+    <div class="r" data-d="0.16"><h2 class="h2">Your network is built for this.<br><span class="ac">Vascular, vein, and cardiology.</span></h2></div>
+    <div class="r" data-d="0.22"><p class="intro">The AVA network is concentrated in exactly the specialties whose patients carry the chronic conditions Connected Care monitors. The programs map directly onto the centers you already manage.</p></div>
+    <div class="spec">
+      <div class="r" data-d="0.26"><div class="stile"><span class="tag">Top Target</span><div class="nm">Vascular Surgery</div><div class="sb">PAD, post-procedure, access patients</div></div></div>
+      <div class="r" data-d="0.31"><div class="stile"><span class="tag">Top Target</span><div class="nm">Vein &amp; Endovascular</div><div class="sb">Venous disease, ongoing follow-up</div></div></div>
+      <div class="r" data-d="0.36"><div class="stile"><span class="tag">Top Target</span><div class="nm">Cardiology</div><div class="sb">Hypertension and heart failure</div></div></div>
+      <div class="r" data-d="0.41"><div class="stile"><span class="tag">Top Target</span><div class="nm">Cardiac &amp; Surgical</div><div class="sb">Comorbid surgical chronic care</div></div></div>
+    </div>
+    <div class="r" data-d="0.46"><div class="secline">Chronic conditions we monitor across the network:</div></div>
+    <div class="r" data-d="0.5"><div class="chips">
+      <span class="chip">Hypertension</span>
+      <span class="chip">Heart Failure (CHF)</span>
+      <span class="chip">Peripheral Artery Disease</span>
+      <span class="chip">Chronic Kidney Disease</span>
+      <span class="chip">Diabetes</span>
+      <span class="chip">COPD</span>
+      <span class="chip">Arrhythmia / AFib</span>
+      <span class="chip">Hyperlipidemia</span>
+      <span class="chip">Venous Insufficiency</span>
+      <span class="chip">Obesity</span>
+    </div></div>
+    <div class="maprow">
+      <div class="r" data-d="0.56"><div class="mapcard">
+        <div class="mh">Vascular &amp; Vein Centers</div>
+        <h3>PAD and venous patients, monitored between procedures</h3>
+        <div class="clist">
+          <span class="cc">PAD</span><span class="cc">Diabetes</span><span class="cc">CKD</span><span class="cc">Hypertension</span><span class="cc">Venous Insufficiency</span>
+        </div>
+        <div class="ctrs"><b>Centers this fits</b>Gulf Coast Vascular &middot; Southern Delaware Vascular &middot; Vascular Institute of the Midwest &middot; Daytona Beach Vascular &middot; Pinellas Vascular &middot; MS Vascular &middot; Greenhouse, Newnan, Columbus &amp; Macon Vascular &middot; Nashville Vascular &amp; Vein</div>
+      </div></div>
+      <div class="r" data-d="0.62"><div class="mapcard">
+        <div class="mh">Cardiology Centers</div>
+        <h3>The classic monitored cardiac panel</h3>
+        <div class="clist">
+          <span class="cc">Hypertension</span><span class="cc">Heart Failure</span><span class="cc">Arrhythmia / AFib</span><span class="cc">Hyperlipidemia</span>
+        </div>
+        <div class="ctrs"><b>Centers this fits</b>Trinity Cardiac &middot; King &amp; Associates Cardiology &middot; plus the cardiac comorbidities already present across the vascular panels above</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 THE GAP -->
+<section id="mp-gap" class="sct gbg">
+  <div class="wrap">
+    <div class="r" data-d="0.05"><span class="num dk">05</span></div>
+    <div class="r" data-d="0.1"><span class="lbl lbl-lgc">THE GAP</span></div>
+    <div class="r" data-d="0.16"><h2 class="h2 h2w">You optimize the cases your centers do.<br>You collect <span class="ac">nothing between them.</span></h2></div>
+    <div class="r" data-d="0.24"><p class="intro w">AVA runs operations, RCM, credentialing, and IT across the network. The revenue cycle is procedural: it captures the cases that walk through the door. Your patients are vascular access, PAD, CKD, diabetes, and cardiology. Chronic. Comorbid. Medicare-heavy. Exactly the population CMS built remote monitoring to reach. Today nothing monitors them between visits, and nothing bills for it.</p></div>
+    <div class="stats r" data-d="0.32">
+      <div class="stat"><div class="n">~93K</div><div class="l" style="color:var(--ulg)">Annual patients<br>across the network</div></div>
+      <div class="stat"><div class="n">14+</div><div class="l" style="color:var(--ulg)">Centers under<br>AVA management</div></div>
+      <div class="stat"><div class="n">9</div><div class="l" style="color:var(--ulg)">States already<br>operating</div></div>
+      <div class="stat"><div class="n">$0</div><div class="l" style="color:var(--ulg)">Collected today on<br>monitoring codes</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 HOW IT FITS -->
+<section id="mp-fit" class="sct">
+  <div class="wrap">
+    <div class="r" data-d="0.05"><span class="num">06</span></div>
+    <div class="r" data-d="0.1"><span class="lbl lbl-c">HOW IT FITS</span></div>
+    <div class="r" data-d="0.16"><h2 class="h2">Additive to your RCM engine.<br><span class="ac">Not a competitor to it.</span></h2></div>
+    <div class="r" data-d="0.24"><p class="intro">One AVA relationship is the embedded monitoring layer across every managed center. We bring the devices, the licensed clinical staff, and the billing support. You bring the patient relationships you already own.</p></div>
+    <div class="g3">
+      <div class="r" data-d="0.3"><div class="card ac"><h3>Net-new revenue, zero capex</h3><p>Cellular-enabled devices, no WiFi or IT lift. Our licensed clinical team does the monitoring. Centers add a recurring line with no hardware or staffing burden.</p></div></div>
+      <div class="r" data-d="0.37"><div class="card ac"><h3>Feeds the cycle you run</h3><p>You already manage the EMR, credentialing, and claims. Our program delivers monitoring claims data into that same cycle. We are a line item in your RCM, not a parallel system.</p></div></div>
+      <div class="r" data-d="0.44"><div class="card ac"><h3>Compliance-first by design</h3><p>Contractor and fee structures built to be AKS-clean across a network. Correct device language throughout. No exposure introduced at any center.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 HOW THE PARTNERSHIP WORKS -->
+<section id="mp-model" class="sct">
+  <div class="wrap">
+    <div class="r" data-d="0.05"><span class="num">07</span></div>
+    <div class="r" data-d="0.1"><span class="lbl lbl-c">HOW THE PARTNERSHIP WORKS</span></div>
+    <div class="r" data-d="0.16"><h2 class="h2">White-label. Your brand.<br><span class="ac">Your margin on top.</span></h2></div>
+    <div class="r" data-d="0.22"><p class="intro">CADE is the subcontracted engine behind AVA Connected Care. The centers see your brand. AVA earns a fee for the services it delivers. We charge our service fee for running the program. The same model payors and RCM networks already use with us.</p></div>
+    <div class="flow r" data-d="0.3">
+      <div class="node">
+        <div class="role">The Centers</div>
+        <div class="nm">AVA's<br>Managed Centers</div>
+        <p>Bill the monitoring programs for their own patients. See "AVA Connected Care," one more managed service line.</p>
+      </div>
+      <div class="arr"><div class="a">&#8594;</div><div class="t">Managed<br>Service Fee</div></div>
+      <div class="node mid">
+        <div class="role">The Brand &amp; Margin</div>
+        <div class="nm">American<br>Vascular</div>
+        <p>Owns the center relationship, branding, oversight, and support. Earns a fee for those services, roughly 50%.</p>
+      </div>
+      <div class="arr"><div class="a">&#8594;</div><div class="t">CADE<br>Service Fee ~40%</div></div>
+      <div class="node">
+        <div class="role">The Engine</div>
+        <div class="nm">CADE<br>Medical</div>
+        <p>Outreach, enrollment, licensed clinical monitoring, care team, and device management. Runs behind your brand.</p>
+      </div>
+    </div>
+    <div class="r" data-d="0.42">
+      <div class="risk-box">
+        <span class="tag">THE ONE QUESTION THAT SHAPES IT</span>
+        <h4>Who bills, and under whose NPI?</h4>
+        <p>If centers bill under their own NPIs and AVA manages the RCM, the white-label structure lives cleanly inside the existing MSA. Each party's fee is fair-market-value for services actually delivered, <strong>not a per-patient pass-through.</strong> That distinction is what keeps it a managed-services margin, not a referral payment, and it is the first item for legal to paper.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 WHY CADE -->
+<section id="mp-why" class="sct">
+  <div class="wrap">
+    <div class="r" data-d="0.05"><span class="num">08</span></div>
+    <div class="r" data-d="0.1"><span class="lbl lbl-c">WHY CADE MEDICAL</span></div>
+    <div class="r" data-d="0.16"><h2 class="h2">A working program,<br><span class="ac">not a pilot project.</span></h2></div>
+    <div class="r" data-d="0.22"><div class="bigstat"><div class="bn">30,000+</div><div class="bl">patients currently enrolled and monitored across our programs</div></div></div>
+    <div class="whygrid" style="margin-top:30px">
+      <div class="whycol">
+        <div class="r" data-d="0.3"><div class="wcard"><h3>Assigned clinical staff</h3><p>Licensed care members work directly alongside your centers' care teams. Real nurses and clinical staff, assigned per 100 patients. No AI calling, no anonymous call center.</p></div></div>
+        <div class="r" data-d="0.36"><div class="wcard"><h3>We handle all device logistics</h3><p>Sourcing, shipping, setup, replacement, and returns. Cellular devices arrive ready to use, no WiFi and no IT lift for the center or the patient.</p></div></div>
+        <div class="r" data-d="0.42"><div class="wcard"><h3>We handle the monitoring</h3><p>Daily readings, threshold alerts, patient outreach, and documentation flow through our team and into the billing cycle you already run.</p></div></div>
+      </div>
+      <div class="whycol">
+        <div class="r" data-d="0.32"><div style="font-family:var(--mo);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--c);font-weight:500;margin-bottom:4px">The Device Portfolio</div></div>
+        <div class="r" data-d="0.36"><div class="devwall">
+          <div class="dvc">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="32" height="20" rx="4"/><path d="M16 22h10"/><path d="M16 27h6"/><circle cx="33" cy="25" r="3"/></svg>
+            <div class="dt">RPM</div><div class="dn">BP Cuff</div><div class="ds">Cellular blood pressure</div>
+          </div>
+          <div class="dvc">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="30" height="30" rx="6"/><circle cx="24" cy="24" r="8"/><path d="M24 20v4l2 2"/></svg>
+            <div class="dt">RPM</div><div class="dn">Weight Scale</div><div class="ds">Cellular daily weight</div>
+          </div>
+          <div class="dvc">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="10" width="26" height="28" rx="4"/><path d="M11 19h26"/><path d="M11 28h26"/><path d="M20 10v28"/></svg>
+            <div class="dt">Adherence</div><div class="dn">Smart Pillbox</div><div class="ds">Medication tracking</div>
+          </div>
+          <div class="dvc">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="3"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6"/></svg>
+            <div class="dt">CGM</div><div class="dn">Glucose Sensor</div><div class="ds">Continuous glucose</div>
+          </div>
+        </div></div>
+        <div class="r" data-d="0.46"><p style="font-size:12px;color:var(--gy);margin-top:14px;line-height:1.6">FDA-cleared, cellular-enabled devices. Every device ships pre-configured and transmits automatically, no patient setup required.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 CLOSE -->
+<section id="mp-close" class="ctr">
+  <div class="wrap">
+    <div class="r" data-d="0.05"><span class="lbl lbl-c">THE NEXT STEP</span></div>
+    <div class="r" data-d="0.14"><h2 class="h2" style="text-align:center;max-width:880px">Start with one center.<br><span class="ac">Prove it. Then scale the network.</span></h2></div>
+    <div class="r" data-d="0.24"><p class="intro" style="text-align:center;margin-left:auto;margin-right:auto">We would start by reviewing the population at one AVA center, model the monitoring revenue it is leaving uncollected, and stand up a white-label pilot. No lock-in. If it works, it works the same way at every center you manage.</p></div>
+    <div class="r" data-d="0.34"><div class="dv"></div></div>
+    <div class="r" data-d="0.4">
+      <a href="mailto:gavin@cademed.com?subject=CADE%20Connected%20Care%20for%20AVA" class="cta-btn">
+        Let's review one center's population
+        <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12m0 0L7 1m6 6l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="r" data-d="0.5" style="margin-top:40px;text-align:center">
+      <div style="font-family:var(--se);font-style:italic;font-size:22px;color:var(--c);margin-bottom:8px">CADE Medical</div>
+      <div style="font-family:var(--mo);font-size:10.5px;color:var(--lg);letter-spacing:2.5px;text-transform:uppercase;font-weight:500">Confidential &middot; Prepared for American Vascular</div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var mp=document.getElementById('mp');
+  var NAV=[['cover','COVER'],['money','OPPORTUNITY'],['programs','THE PROGRAMS'],['focus','WHO TO FOCUS ON'],['gap','THE GAP'],['fit','HOW IT FITS'],['model','PARTNERSHIP'],['why','WHY CADE'],['close','NEXT STEP']];
+  var ai=0,idxEl=document.getElementById('mpidx'),lbEl=document.getElementById('mplb'),totEl=document.getElementById('mptot'),upEl=document.getElementById('mpup'),dnEl=document.getElementById('mpdn');
+  var pad=function(n){return String(n).padStart(2,'0');};
+  totEl.textContent='/ '+pad(NAV.length);
+  function setNav(i){ai=i;idxEl.textContent=pad(i+1);lbEl.textContent=NAV[i][1];upEl.disabled=i===0;dnEl.disabled=i===NAV.length-1;}
+  setNav(0);
+  var scrollEl=mp.parentElement;
+  while(scrollEl&&scrollEl!==document.body){var oy=window.getComputedStyle(scrollEl).overflowY;if(oy==='auto'||oy==='scroll')break;scrollEl=scrollEl.parentElement;}
+  if(!scrollEl||scrollEl===document.body)scrollEl=window;
+  var progEl=document.getElementById('mpprog'),blobEl=mp.querySelector('.blob');
+  function updateActive(){
+    var viewportH=scrollEl===window?window.innerHeight:scrollEl.clientHeight;
+    var viewportCenterY=viewportH/2,bestIdx=0,bestDist=Infinity;
+    for(var i=0;i<NAV.length;i++){
+      var el=document.getElementById('mp-'+NAV[i][0]);if(!el)continue;
+      var rect=el.getBoundingClientRect();
+      var scrollRect=scrollEl===window?{top:0}:scrollEl.getBoundingClientRect();
+      var c=(rect.top-scrollRect.top)+rect.height/2;
+      var dist=Math.abs(viewportCenterY-c);
+      if(dist<bestDist){bestDist=dist;bestIdx=i;}
+    }
+    if(bestIdx!==ai)setNav(bestIdx);
+    var scrollTop=scrollEl===window?window.scrollY:scrollEl.scrollTop;
+    var scrollH=scrollEl===window?(document.documentElement.scrollHeight-window.innerHeight):(scrollEl.scrollHeight-scrollEl.clientHeight);
+    var pct=scrollH>0?Math.min(100,Math.max(0,(scrollTop/scrollH)*100)):0;
+    if(progEl)progEl.style.width=pct+'%';
+    if(blobEl)blobEl.style.transform='translateY('+(scrollTop*-0.15)+'px)';
+  }
+  var scrollTimer;
+  function onScroll(){if(scrollTimer)cancelAnimationFrame(scrollTimer);scrollTimer=requestAnimationFrame(updateActive);}
+  scrollEl.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
+  updateActive();
+  upEl.onclick=function(){if(ai>0){var t=document.getElementById('mp-'+NAV[ai-1][0]);if(t){setNav(ai-1);t.scrollIntoView({behavior:'smooth',block:'start'});}}};
+  dnEl.onclick=function(){if(ai<NAV.length-1){var t=document.getElementById('mp-'+NAV[ai+1][0]);if(t){setNav(ai+1);t.scrollIntoView({behavior:'smooth',block:'start'});}}};
+  var robsRoot=scrollEl===window?null:scrollEl;
+  var robs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');robs.unobserve(e.target);}});},{root:robsRoot,threshold:.12});
+  mp.querySelectorAll('.r:not(.v)').forEach(function(el){var d=el.getAttribute('data-d');if(d)el.style.transitionDelay=d+'s';robs.observe(el);});
+})();
+</script>
+</div>
+</div>
+</body>
+</html>
