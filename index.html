@@ -206,6 +206,17 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 .mp .cta-btn:hover{transform:translateY(-2px);background:#b89a68}
 .mp .cta-btn svg{width:14px;height:14px;transition:transform .25s ease}
 .mp .cta-btn:hover svg{transform:translateX(3px)}
+/* interactive CTA builder */
+.mp .builder{max-width:560px;margin:0 auto;text-align:left}
+.mp .bfield{margin-bottom:18px}
+.mp .bfield .blab{font-family:var(--mo);font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--c);font-weight:500;margin-bottom:9px;display:block;text-align:left}
+.mp .bopts{display:flex;flex-wrap:wrap;gap:8px}
+.mp .bopt{font-family:var(--sa);font-size:13px;color:var(--d);background:var(--kb);border:1px solid rgba(0,0,0,.08);border-radius:22px;padding:9px 16px;cursor:pointer;transition:all .2s ease;font-weight:500;user-select:none}
+.mp .bopt:hover{border-color:var(--c)}
+.mp .bopt.sel{background:var(--c);color:#fff;border-color:var(--c)}
+.mp .binput{width:100%;font-family:var(--sa);font-size:14px;color:var(--d);background:var(--kb);border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:12px 16px;outline:none;transition:border-color .2s}
+.mp .binput:focus{border-color:var(--c)}
+.mp .binput::placeholder{color:var(--lg)}
 
 .mp .r{opacity:0;transform:translateY(24px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}
 .mp .r.v{opacity:1;transform:translateY(0)}
@@ -285,7 +296,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
           <span class="pill dk">CCM</span>
           <span class="pill dk">RTM</span>
           <span class="pill dk">PCM</span>
-          <span class="pill">BHI</span>
+          <span class="pill dk">BHI</span>
         </div>
       </div>
     </div>
@@ -308,8 +319,8 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
     <div class="r" data-d="0.48">
       <div class="risk-box">
         <span class="tag">HOW THE FEES WORK</span>
-        <h4>CADE runs the full program for a service fee. AVA white-labels it and earns a margin on top.</h4>
-        <p>CADE charges roughly a <strong>40% service fee</strong> to operate the entire program: outreach, enrollment, monitoring, the care team, and device management. No AI calling. Real assigned care members per 100 patients. AVA layers a <strong>fee of roughly 50%</strong> for the services AVA delivers, branding, oversight, and the center relationship, the same way payors and RCM networks already partner with us. The structure is a fee for services rendered, set at fair-market-value, not a cut tied to patient volume.</p>
+        <h4>Industry competitors charge close to 60% of the CPT reimbursement. CADE takes 40%, leaving the margin to partners like you.</h4>
+        <p>CADE charges roughly a <strong>40% service fee</strong> to run the entire program: outreach, enrollment, monitoring, the care team, and device management. No AI calling. Real assigned care members per 100 patients. AVA white-labels the program and keeps the margin on top, a fee for the services AVA delivers, set at fair-market-value.</p>
       </div>
     </div>
   </div>
@@ -411,7 +422,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
     <div class="r" data-d="0.16"><h2 class="h2">Additive to your RCM engine.<br><span class="ac">Not a competitor to it.</span></h2></div>
     <div class="r" data-d="0.24"><p class="intro">One AVA relationship is the embedded monitoring layer across every managed center. We bring the devices, the licensed clinical staff, and the billing support. You bring the patient relationships you already own.</p></div>
     <div class="g3">
-      <div class="r" data-d="0.3"><div class="card ac"><h3>Net-new revenue, zero capex</h3><p>Cellular-enabled devices, no WiFi or IT lift. Our licensed clinical team does the monitoring. Centers add a recurring line with no hardware or staffing burden.</p></div></div>
+      <div class="r" data-d="0.3"><div class="card ac"><h3>Net-new revenue, zero capex</h3><p>A recurring monitoring line with no hardware to buy and no staff to hire. The centers add revenue without adding overhead.</p></div></div>
       <div class="r" data-d="0.37"><div class="card ac"><h3>Feeds the cycle you run</h3><p>You already manage the EMR, credentialing, and claims. Our program delivers monitoring claims data into that same cycle. We are a line item in your RCM, not a parallel system.</p></div></div>
       <div class="r" data-d="0.44"><div class="card ac"><h3>Compliance-first by design</h3><p>Contractor and fee structures built to be AKS-clean across a network. Correct device language throughout. No exposure introduced at any center.</p></div></div>
     </div>
@@ -500,11 +511,47 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
     <div class="r" data-d="0.14"><h2 class="h2" style="text-align:center;max-width:880px">Start with one center.<br><span class="ac">Prove it. Then scale the network.</span></h2></div>
     <div class="r" data-d="0.24"><p class="intro" style="text-align:center;margin-left:auto;margin-right:auto">We would start by reviewing the population at one AVA center, model the monitoring revenue it is leaving uncollected, and stand up a white-label pilot. No lock-in. If it works, it works the same way at every center you manage.</p></div>
     <div class="r" data-d="0.34"><div class="dv"></div></div>
-    <div class="r" data-d="0.4">
-      <a href="mailto:gavin@cademed.com?subject=CADE%20Connected%20Care%20for%20AVA" class="cta-btn">
-        Let's review one center's population
-        <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12m0 0L7 1m6 6l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+    <div class="r" data-d="0.4" style="width:100%">
+      <div class="builder">
+        <div class="bfield">
+          <span class="blab">Center specialty</span>
+          <div class="bopts" id="b-spec">
+            <span class="bopt" data-v="Vascular Surgery">Vascular Surgery</span>
+            <span class="bopt" data-v="Vein &amp; Endovascular">Vein &amp; Endovascular</span>
+            <span class="bopt" data-v="Cardiology">Cardiology</span>
+            <span class="bopt" data-v="Cardiac &amp; Surgical">Cardiac &amp; Surgical</span>
+          </div>
+        </div>
+        <div class="bfield">
+          <span class="blab">Approximate active patients</span>
+          <div class="bopts" id="b-pts">
+            <span class="bopt" data-v="under 1,000">Under 1,000</span>
+            <span class="bopt" data-v="1,000 to 3,000">1,000 - 3,000</span>
+            <span class="bopt" data-v="3,000 to 6,000">3,000 - 6,000</span>
+            <span class="bopt" data-v="6,000+">6,000+</span>
+          </div>
+        </div>
+        <div class="bfield">
+          <span class="blab">Chronic conditions to focus on</span>
+          <div class="bopts" id="b-cond">
+            <span class="bopt" data-v="Hypertension">Hypertension</span>
+            <span class="bopt" data-v="Heart Failure">Heart Failure</span>
+            <span class="bopt" data-v="PAD">PAD</span>
+            <span class="bopt" data-v="CKD">CKD</span>
+            <span class="bopt" data-v="Diabetes">Diabetes</span>
+            <span class="bopt" data-v="AFib">AFib</span>
+            <span class="bopt" data-v="Venous Insufficiency">Venous Insufficiency</span>
+          </div>
+        </div>
+        <div class="bfield">
+          <span class="blab">Center name (optional)</span>
+          <input class="binput" id="b-name" type="text" placeholder="e.g. Pinellas Vascular" autocomplete="off">
+        </div>
+        <a href="#" id="b-send" class="cta-btn" style="margin-top:6px">
+          Let's review the center's population and do a financial impact analysis
+          <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12m0 0L7 1m6 6l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
     </div>
     <div class="r" data-d="0.5" style="margin-top:40px;text-align:center">
       <div style="font-family:var(--se);font-style:italic;font-size:22px;color:var(--c);margin-bottom:8px">CADE Medical</div>
@@ -554,6 +601,38 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
   var robsRoot=scrollEl===window?null:scrollEl;
   var robs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');robs.unobserve(e.target);}});},{root:robsRoot,threshold:.12});
   mp.querySelectorAll('.r:not(.v)').forEach(function(el){var d=el.getAttribute('data-d');if(d)el.style.transitionDelay=d+'s';robs.observe(el);});
+
+  // ---- interactive email builder ----
+  function wireGroup(id,multi){
+    var box=document.getElementById(id);if(!box)return;
+    box.addEventListener('click',function(e){
+      var o=e.target.closest('.bopt');if(!o)return;
+      if(multi){o.classList.toggle('sel');}
+      else{box.querySelectorAll('.bopt').forEach(function(x){x.classList.remove('sel');});o.classList.add('sel');}
+    });
+  }
+  wireGroup('b-spec',false);wireGroup('b-pts',false);wireGroup('b-cond',true);
+  function picked(id){return Array.prototype.map.call(document.querySelectorAll('#'+id+' .bopt.sel'),function(x){return x.getAttribute('data-v');});}
+  var sendBtn=document.getElementById('b-send');
+  if(sendBtn){
+    sendBtn.addEventListener('click',function(e){
+      e.preventDefault();
+      var spec=picked('b-spec')[0]||'a vascular or cardiology';
+      var pts=picked('b-pts')[0]||'an unspecified number of';
+      var conds=picked('b-cond');
+      var name=(document.getElementById('b-name')||{}).value||'';
+      var condTxt=conds.length?conds.join(', '):'its core chronic conditions';
+      var centerTxt=name.trim()?(' at '+name.trim()):'';
+      var subject="Let's explore a Connected Care account"+(name.trim()?(' - '+name.trim()):'');
+      var body="Hi Gavin,\n\nLet's explore a Connected Care account"+centerTxt+".\n\n"
+        +"Specialty: "+spec+"\n"
+        +"Approximate active patients: "+pts+"\n"
+        +"Chronic conditions to focus on: "+condTxt+"\n\n"
+        +"Can we set up time to review the population and run a financial impact analysis on the monitoring revenue it's leaving uncollected?\n\nThanks";
+      var href='mailto:gavin@cademed.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      window.location.href=href;
+    });
+  }
 })();
 </script>
 </div>
